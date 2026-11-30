@@ -179,7 +179,10 @@ const addDays = (key, n) => { const d = toDate(key); d.setUTCDate(d.getUTCDate()
 const timeDate = (min) => new Date(Date.UTC(2000, 0, 1, Math.floor(min / 60), min % 60));
 
 function timeText(fmt, e) {
-  if (e.start === null) return '';
+  if (e.start === null) {
+    if (e.end === null) return '';
+    return '– ' + (e.end === 1440 ? '24:00' : fmt.time.format(timeDate(e.end)));
+  }
   if (e.end === null) return fmt.time.format(timeDate(e.start));
   // 끝이 24:00이면 다음 날 0시라 formatRange가 날짜를 끼워 넣는다. 두 시각을 따로 적는다(앱 미리보기와 같은 " – ").
   if (e.end === 1440) return fmt.time.format(timeDate(e.start)) + ' – ' + fmt.time.format(timeDate(0));
