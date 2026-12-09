@@ -78,7 +78,20 @@ body {
 .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gray1); }
 
 .intro { font-size: 18px; font-weight: 500; margin: 48px 0 12px; }
-.store { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.page .store {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+.store:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+html:lang(ko) .store-label-en,
+html:not(:lang(ko)) .store-label-ko { display: none; }
 .notice { margin: 48px 0; font-size: 17px; font-weight: 500; }
 .footer { margin-top: 32px; color: var(--gray2); font-size: 13px; }
 .links { margin-top: 24px; font-size: 13px; }
