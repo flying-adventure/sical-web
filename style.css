@@ -90,8 +90,6 @@ body {
   text-decoration: none;
 }
 .store:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-html:lang(ko) .store-label-en,
-html:not(:lang(ko)) .store-label-ko { display: none; }
 .notice { margin: 48px 0; font-size: 17px; font-weight: 500; }
 .footer { margin-top: 32px; color: var(--gray2); font-size: 13px; }
 .links { margin-top: 24px; font-size: 13px; }

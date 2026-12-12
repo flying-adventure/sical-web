@@ -131,6 +131,8 @@ function validate(o) {
 
 const STRINGS = {
   ko: {
+    store: 'App Store에서 받기',
+    privacy: '개인정보 처리방침',
     footer: '이 화면은 링크를 만든 시점의 일정입니다',
     empty: '이 기간에 일정이 없습니다',
     noEvents: '일정 없음',
@@ -140,6 +142,8 @@ const STRINGS = {
     intro: '시캘은 한 줄로 적는 흑백 일정 앱입니다.',
   },
   en: {
+    store: 'Download on the App Store',
+    privacy: 'Privacy',
     footer: 'This page shows the schedule as of when the link was made.',
     empty: 'No events in this period',
     noEvents: 'No events',
@@ -148,13 +152,34 @@ const STRINGS = {
     update: 'This link was made with a newer version of the app. Ask the sender to update the app and share again.',
     intro: 'Plaincal is a one-line, black-and-white calendar app.',
   },
+  ja: {
+    store: 'App Storeでダウンロード',
+    privacy: 'プライバシーポリシー',
+    footer: 'この画面はリンクを作成した時点の予定です',
+    empty: 'この期間に予定はありません',
+    noEvents: '予定なし',
+    error: 'リンクを読み込めませんでした',
+    unsupported: 'このブラウザでは開けません。ブラウザを更新するか、別のブラウザで開いてください。',
+    update: 'このリンクは新しいバージョンのアプリで作成されました。送信者にアプリのアップデートと再共有を依頼してください。',
+    intro: 'Plaincalは、1行で書くモノクロの予定表アプリです。',
+  },
 };
 
+export { STRINGS };
+
 export function pickLang(nav) {
-  const l = (nav && nav.language) || 'ko';
-  return String(l).toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  const l = String((nav && nav.language) || 'ko').toLowerCase();
+  if (l.startsWith('ko')) return 'ko';
+  if (l.startsWith('ja')) return 'ja';
+  return 'en';
 }
 const strings = (lang) => STRINGS[lang] || STRINGS.ko;
+
+function pickLocale(lang, nav = globalThis.navigator) {
+  const l = nav && nav.language ? String(nav.language) : '';
+  if (l && pickLang(nav) === lang) return l;
+  return lang;
+}
 
 // ---------- 날짜·시간 ----------
 
@@ -252,10 +277,10 @@ function monthGrid(doc, fmt, anchor, byDay) {
   return grid;
 }
 
-/** 해독한 값을 doc의 #app에 그린다. lang은 'ko' | 'en'. */
+/** 해독한 값을 doc의 #app에 그린다. lang은 'ko' | 'en' | 'ja'. */
 export function render(doc, data, lang = pickLang(globalThis.navigator)) {
   const s = strings(lang);
-  const locale = (globalThis.navigator && globalThis.navigator.language) || 'ko';
+  const locale = pickLocale(lang);
   const fmt = makeFormats(locale);
   const root = doc.getElementById('app');
   root.textContent = '';
@@ -299,6 +324,13 @@ async function boot(doc) {
   doc.getElementById('footer').textContent = s.footer;
   doc.getElementById('intro-text').textContent = s.intro;
   doc.getElementById('error').textContent = s.error;
+  const storeLink = doc.getElementById('store');
+  if (storeLink) storeLink.textContent = s.store;
+  const privacyLink = doc.getElementById('privacy-link');
+  if (privacyLink) {
+    privacyLink.textContent = s.privacy;
+    privacyLink.href = 'privacy.html#' + lang;
+  }
   doc.getElementById('update').textContent = s.update;
   doc.getElementById('unsupported').textContent = s.unsupported;
   const hash = globalThis.location.hash;
