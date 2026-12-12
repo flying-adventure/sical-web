@@ -16,6 +16,8 @@
       <ul class="plain">
         <li>시캘은 무료 체험과 평생 이용권 구매를 집계하기 위해 결제 상품, 금액·통화, 결제 시각, 기기 종류(Mac 또는 iPhone), 체험 단계를 구매 보고 서버(Supabase)에 보냅니다. 애플의 서명된 거래 정보는 거래 확인에 쓰고, 중복 집계를 막기 위해 변환한 거래 식별자만 보관합니다.</li>
         <li>30일 무료 체험을 시작하거나 유료 구매를 하면 상품, 금액·통화, 기기 종류, 체험 단계를 개발자의 비공개 Discord 채널에 알립니다. 일정 내용, 이름, 이메일, 결제 수단은 전송하지 않습니다. 광고 추적은 없습니다.</li>
+        <li>앱이 갑자기 꺼지거나 오류가 나면 기기 종류, 운영체제와 앱 버전, 오류가 난 코드 위치를 오류 보고 서비스(Sentry)로 보냅니다. 일정 내용, 이름, 이메일은 보내지 않습니다.</li>
+        <li>앱을 고치고 나아지게 하려고 앱 실행, 일정 저장(개수만), 구매 화면 열림, 체험 시작·구매, 체험 종료 알림 누름 같은 기능 사용 기록을 익명 사용 통계 서비스(PostHog)로 보냅니다. 일정 내용은 보내지 않고, 계정·광고 식별자를 쓰지 않으며, IP 주소는 저장하지 않습니다. 앱 설정의 '익명 사용 통계'에서 끌 수 있습니다.</li>
         <li>이 웹페이지는 GitHub Pages에서 제공됩니다. 운영사(GitHub)는 보안 등을 위해 접속 IP 주소 같은 접속 기록을 남길 수 있습니다.</li>
         <li>일정은 사용자의 기기에 저장되고, iCloud를 켜 두었다면 사용자 본인의 비공개 iCloud 저장 공간에도 저장됩니다. 개발자는 볼 수 없습니다.</li>
         <li>공유 링크에는 일정 내용이 그대로 들어 있습니다. 링크를 가진 사람은 누구나 그 일정을 읽을 수 있고, 링크를 보내는 서비스(메신저·메일 등)는 링크를 다른 메시지 내용과 똑같이 다룹니다. 링크의 # 뒤 부분은 웹 호스트로 전송되지 않으며 보는 사람의 브라우저 안에서만 풀립니다.</li>
@@ -27,6 +29,8 @@
       <ul class="plain">
         <li>Plaincal sends the product, price and currency, purchase time, device type (Mac or iPhone), and trial stage to its purchase reporting server (Supabase) to count trials and lifetime purchases. Apple-signed transaction data is used for verification. Only a transformed transaction identifier is stored to prevent duplicate counting.</li>
         <li>When a 30-day free trial starts or a paid purchase is made, the product, price and currency, device type, and trial stage are sent to the developer’s private Discord channel. Calendar content, names, email addresses, and payment methods are excluded. There is no advertising tracking.</li>
+        <li>If the app crashes or hits an error, the device type, OS and app version, and the code location of the error are sent to an error reporting service (Sentry). Calendar content, names, and email addresses are not sent.</li>
+        <li>To fix and improve the app, anonymous usage statistics are sent to PostHog: app launches, event saves (counts only), opening the purchase screen, starting the trial or purchasing, and tapping the trial-ending reminder. Calendar content is never sent, no account or advertising identifier is used, and IP addresses are not stored. You can turn this off with “Anonymous usage statistics” in the app’s Settings.</li>
         <li>This page is hosted on GitHub Pages. Its operator (GitHub) may keep access logs, such as IP addresses, for security and similar purposes.</li>
         <li>Your events are stored on your device and, if iCloud is on, in your own private iCloud storage. The developer cannot see them.</li>
         <li>A share link contains the events themselves. Anyone who has the link can read them, and the service you send it through (messenger, mail) handles the link like any other message content. The part after the # is not sent to the web host; it is decoded only in the viewer's browser.</li>
@@ -38,6 +42,8 @@
       <ul class="plain">
         <li>Plaincalは、無料トライアルおよび買い切りプランの購入数を集計するため、購入商品、金額・通貨、購入時刻、デバイス種別（MacまたはiPhone）、トライアル段階を購入報告サーバー（Supabase）に送信します。Appleの署名付き取引データは取引の確認に使用し、重複集計を防ぐために変換された取引識別子のみを保存します。</li>
         <li>30日間の無料トライアルを開始するか有料購入を行うと、商品、金額・通貨、デバイス種別、トライアル段階が開発者の非公開Discordチャンネルに通知されます。予定の内容、氏名、メールアドレス、支払い方法は送信されません。広告トラッキングはありません。</li>
+        <li>アプリが強制終了したりエラーが発生したりした場合、デバイス種別、OSとアプリのバージョン、エラーが起きたコードの位置をエラー報告サービス（Sentry）に送信します。予定の内容、氏名、メールアドレスは送信しません。</li>
+        <li>アプリの修正と改善のため、アプリの起動、予定の保存（件数のみ）、購入画面の表示、トライアル開始・購入、トライアル終了通知のタップといった機能の利用状況を匿名の利用統計サービス（PostHog）に送信します。予定の内容は送信せず、アカウントや広告の識別子は使用せず、IPアドレスは保存しません。アプリの設定の「匿名の利用統計」でオフにできます。</li>
         <li>このWebページはGitHub Pagesで提供されています。運営元（GitHub）は、セキュリティなどの目的でIPアドレスなどのアクセス記録を保持する場合があります。</li>
         <li>予定はご利用のデバイスに保存され、iCloudをオンにしている場合はご自身の非公開iCloudストレージにも保存されます。開発者が閲覧することはできません。</li>
         <li>共有リンクには予定の内容そのものが含まれています。リンクを知っている人は誰でもその予定を読むことができ、リンクを送信するサービス（メッセンジャーやメールなど）は他のメッセージ内容と同様にリンクを扱います。リンクの # より後ろの部分はWebホストには送信されず、閲覧者のブラウザ内でのみ復号されます。</li>
